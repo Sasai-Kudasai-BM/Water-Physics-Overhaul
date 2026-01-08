@@ -2,6 +2,7 @@ package net.skds.wpo.fluidphysics;
 
 import static net.skds.wpo.WPOConfig.MAX_FLUID_LEVEL;
 
+import java.util.Arrays;
 import java.util.Iterator;
 
 import net.minecraft.block.BlockState;
@@ -208,9 +209,9 @@ public class FFluidDefault extends FFluidBasic {
 	}
 
 	private void reset(int level2) {
-		nbs = new BlockState[4];
-		nbc = new boolean[4];
-		nbl = new int[4];
+		Arrays.fill(nbs, null);
+		Arrays.fill(nbc, false);
+		Arrays.fill(nbl, 0);
 		lmin = level2;
 		sum = level;
 		c = 0;
