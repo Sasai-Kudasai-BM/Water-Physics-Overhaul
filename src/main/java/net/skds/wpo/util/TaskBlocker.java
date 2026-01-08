@@ -43,17 +43,18 @@ public class TaskBlocker {
 		if (n == o) {
 			return true;
 		}
-		BlockPos np = BlockPos.fromLong(n);
-		BlockPos op = BlockPos.fromLong(o);
-		int dx = Math.abs(np.getX() - op.getX());
+		// Use unpack methods to avoid allocating BlockPos objects
+		int nx = BlockPos.unpackX(n), ny = BlockPos.unpackY(n), nz = BlockPos.unpackZ(n);
+		int ox = BlockPos.unpackX(o), oy = BlockPos.unpackY(o), oz = BlockPos.unpackZ(o);
+		int dx = Math.abs(nx - ox);
 		if (dx > 2) {
 			return false;
 		}
-		int dz = Math.abs(np.getZ() - op.getZ());
+		int dz = Math.abs(nz - oz);
 		if (dx + dz > 2) {
 			return false;
 		}
-		int dy = Math.abs(np.getY() - op.getY());
+		int dy = Math.abs(ny - oy);
 
 		return dx + dy + dz <= 2;
 	}
